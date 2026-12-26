@@ -283,6 +283,9 @@ VkPhysicalDevice vulkan_find_drm_phdev(struct wlr_vk_instance *ini, int drm_fd) 
 	}
 
 	struct wlr_vk_phdev_info devices[1 + num_phdevs];
+	// Physical devices skipped by the loop below keep a zeroed entry, which
+	// matches nothing.
+	memset(devices, 0, sizeof(devices));
 	for (uint32_t i = 0; i < num_phdevs; ++i) {
 		VkPhysicalDevice phdev = phdevs[i];
 
